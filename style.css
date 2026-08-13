@@ -1,0 +1,591 @@
+/* Color Theme Variables */
+:root {
+  --bg-primary: #0f1117; /* main page bg — dark charcoal-navy, not pure black */
+  --bg-secondary: #171a23; /* cards, nav bar, elevated sections */
+  --bg-tertiary: #1e222c; /* hover states, code blocks, borders-adjacent fills */
+
+  --text-primary: #e4e6eb; /* headings, important text — soft off-white, not pure white */
+  --text-secondary: #9ca3af; /* paragraphs, body copy — muted gray */
+  --text-tertiary: #6b7280; /* captions, timestamps, less important meta */
+
+  --accent: #5eead4;
+  --accent-hover: #7ff2df;
+
+  --btn-bg: var(--accent);
+  --btn-text: #0f1117; /* dark text ON the bright accent button — high contrast */
+  --btn-bg-hover: var(--accent-hover);
+
+  --btn-outline: transparent;
+  --btn-outline-border: var(--accent);
+  --btn-outline-text: var(--accent);
+
+  --border: #2a2f3a;
+}
+
+/* Reset & smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* Typography Hierarchy */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Space Mono', monospace;
+  color: var(--text-primary);
+}
+
+p {
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--text-secondary);
+}
+
+/* Full width header container */
+header {
+  width: 100%;
+  background-color: rgba(23, 26, 35, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Navbar container taking full width with space between left & right elements */
+nav {
+  width: 100%;
+  padding: 1.25rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Brand / Logo aligned to left */
+#nav-brand {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+  transition: color 0.2s ease;
+}
+
+#nav-brand:hover {
+  color: var(--accent-hover);
+}
+
+/* Navigation Menu on the right, vertically centered */
+#nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+}
+
+#nav-menu a {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+#nav-menu a:hover {
+  color: var(--text-primary);
+}
+
+/* Hero Section */
+.hero {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-container {
+  max-width: 800px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  z-index: 1;
+}
+
+.hero-badge {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(94, 234, 212, 0.1);
+  border: 1px solid rgba(94, 234, 212, 0.25);
+  padding: 0.4rem 1.1rem;
+  border-radius: 9999px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.hero-heading {
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-primary);
+  background: linear-gradient(135deg, var(--text-primary) 40%, var(--text-secondary) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-paragraph {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.125rem, 2.5vw, 1.375rem);
+  color: var(--text-secondary);
+  max-width: 640px;
+  font-weight: 400;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.85rem 1.75rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-primary {
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  box-shadow: 0 4px 14px rgba(94, 234, 212, 0.25);
+}
+
+.btn-primary:hover {
+  background-color: var(--btn-bg-hover);
+  color: var(--btn-text);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(94, 234, 212, 0.4);
+}
+
+.btn-secondary {
+  background-color: var(--btn-outline);
+  color: var(--btn-outline-text);
+  border: 1px solid var(--btn-outline-border);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(94, 234, 212, 0.1);
+  border-color: var(--accent-hover);
+  color: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+/* About Section */
+.about-section {
+  padding: 6rem 2rem;
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: 70px;
+}
+
+.about-container {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.about-heading {
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.about-content p {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+/* Projects Section */
+.projects-section {
+  padding: 6rem 2rem;
+  background-color: var(--bg-primary);
+  scroll-margin-top: 70px;
+}
+
+.projects-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.projects-heading {
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+  width: 100%;
+  text-align: left;
+}
+
+.projects-list {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 cards spaced across x-axis: [card, card, card] */
+  gap: 1.75rem;
+}
+
+/* Glassmorphic Square Project Card */
+.project-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1 / 1; /* Makes each card square */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  border-radius: 16px;
+  background: rgba(23, 26, 35, 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              border-color 0.4s ease,
+              box-shadow 0.4s ease,
+              background-color 0.4s ease;
+}
+
+/* Pure CSS Glossy Shine Reflection Sweep */
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.03) 40%,
+    rgba(255, 255, 255, 0.18) 50%,
+    rgba(255, 255, 255, 0.03) 60%,
+    transparent 100%
+  );
+  transform: rotate(30deg) translateY(-100%);
+  transition: transform 0.75s ease;
+  pointer-events: none;
+}
+
+/* Hover Effect: Pop up slightly and display glossy sheen */
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(94, 234, 212, 0.4);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), 0 0 25px rgba(94, 234, 212, 0.12);
+  background: rgba(30, 34, 44, 0.7);
+}
+
+.project-card:hover::before {
+  transform: rotate(30deg) translateY(100%);
+}
+
+.card-status {
+  font-family: 'Space Mono', monospace;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.project-card:hover .card-status {
+  color: var(--accent);
+}
+
+.contact-icon {
+  flex-shrink: 0;
+}
+
+/* =============================================
+   CONTACT SECTION BASE STYLES
+   ============================================= */
+
+.contact-section {
+  padding: 6rem 2rem;
+  background-color: var(--bg-primary);
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 70px;
+}
+
+.contact-container {
+  max-width: 650px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.contact-heading {
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+}
+
+.contact-card {
+  width: 100%;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 3rem 2.5rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.contact-text {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  margin: 0;
+  width: 100%;
+}
+
+.btn-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.85rem 1.75rem;
+  border-radius: 8px;
+  text-decoration: none;
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  border: none;
+  box-shadow: 0 4px 14px rgba(94, 234, 212, 0.25);
+  transition: background-color 0.25s ease,
+              transform 0.25s ease,
+              box-shadow 0.25s ease;
+  white-space: nowrap;
+}
+
+.btn-contact:hover {
+  background-color: var(--btn-bg-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(94, 234, 212, 0.4);
+}
+
+/* =============================================
+   RESPONSIVE STYLES
+   Breakpoints:
+     Tablet  — max-width: 1024px
+     Mobile  — max-width: 768px
+     Small   — max-width: 480px
+   ============================================= */
+
+/* ---------- Tablet (≤1024px) ---------- */
+@media (max-width: 1024px) {
+  /* Projects: 3 → 2 columns */
+  .projects-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .projects-container {
+    max-width: 900px;
+  }
+}
+
+/* ---------- Mobile (≤768px) ---------- */
+@media (max-width: 768px) {
+
+  /* --- Navbar --- */
+  nav {
+    padding: 1rem 1.25rem;
+  }
+
+  #nav-brand {
+    font-size: 1.2rem;
+  }
+
+  #nav-menu {
+    gap: 1.25rem;
+  }
+
+  #nav-menu a {
+    font-size: 0.85rem;
+  }
+
+  /* --- Hero --- */
+  .hero {
+    padding: 3rem 1.25rem;
+    min-height: calc(100vh - 60px);
+  }
+
+  .hero-container {
+    gap: 1.25rem;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+  }
+
+  .btn {
+    width: 100%;
+    max-width: 320px;
+    justify-content: center;
+  }
+
+  /* --- About --- */
+  .about-section {
+    padding: 4rem 1.25rem;
+  }
+
+  .about-content p {
+    font-size: 1rem;
+  }
+
+  /* --- Projects --- */
+  .projects-section {
+    padding: 4rem 1.25rem;
+  }
+
+  .projects-list {
+    grid-template-columns: 1fr;
+  }
+
+  /* --- Contact --- */
+  .contact-section {
+    padding: 4rem 1.25rem;
+  }
+
+  .contact-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .contact-text {
+    font-size: 1rem;
+  }
+
+  .btn-contact {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ---------- Small phones (≤480px) ---------- */
+@media (max-width: 480px) {
+
+  /* --- Navbar --- */
+  nav {
+    padding: 0.9rem 1rem;
+  }
+
+  #nav-brand {
+    font-size: 1.05rem;
+  }
+
+  #nav-menu {
+    gap: 1rem;
+  }
+
+  #nav-menu a {
+    font-size: 0.8rem;
+  }
+
+  /* --- Hero --- */
+  .hero {
+    padding: 2.5rem 1rem;
+  }
+
+  .hero-badge {
+    font-size: 0.75rem;
+    padding: 0.35rem 0.85rem;
+  }
+
+  /* --- About --- */
+  .about-section {
+    padding: 3.5rem 1rem;
+  }
+
+  /* --- Projects --- */
+  .projects-section {
+    padding: 3.5rem 1rem;
+  }
+
+  .project-card {
+    aspect-ratio: auto;
+    padding: 3rem 1.5rem;
+  }
+
+  /* --- Contact --- */
+  .contact-section {
+    padding: 3.5rem 1rem;
+  }
+
+  .contact-card {
+    padding: 1.75rem 1.25rem;
+  }
+}
